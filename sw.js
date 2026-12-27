@@ -1,5 +1,5 @@
 // 离线缓存。VERSION 由 npm run stamp 根据文件内容生成，不要手改
-const VERSION = '88c5723a644b';
+const VERSION = 'e4cd8c544dd8';
 const CACHE = `memorizer-${VERSION}`;
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
