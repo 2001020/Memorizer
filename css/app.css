@@ -1,4 +1,4 @@
-/* 红色只表示“被遮住、待回忆”，其余一律用墨色 */
+/* 红色只表示“被遮住、待回忆”，其余一律用墨色。遮挡本身是噪域，由 js/noise.js 绘制 */
 :root {
   --desk: #e8ecee;
   --paper: #ffffff;
@@ -130,25 +130,30 @@ textarea.input { min-height: 240px; resize: vertical; line-height: 1.8; }
 .search input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; outline: 0; font-size: 1rem; }
 .search:focus-within { outline: 2px solid var(--film-text); outline-offset: 1px; }
 
-/* ---------- 纸与红膜 ---------- */
+/* ---------- 纸与噪域 ---------- */
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
 .passage {
+  position: relative;
   font-family: var(--text); font-size: var(--fs); line-height: var(--lh);
   background: linear-gradient(to bottom, transparent calc(100% - 1px), var(--rule) 0) 0 0 / 100% var(--lh);
 }
 .passage p { min-height: var(--lh); }
 .film {
-  --cover: 100%;
   color: transparent; cursor: pointer; user-select: none; -webkit-user-select: none;
   padding-block: .2em; border-radius: 3px;
-  background: linear-gradient(var(--film), var(--film)) 100% 0 / var(--cover) 100% no-repeat;
-  transition: background-size .32s cubic-bezier(.4, 0, .2, 1), color .2s .06s;
+  background: var(--film);
 }
-.film::selection { color: transparent; }
-.film.off { --cover: 0%; color: inherit; cursor: inherit; user-select: auto; -webkit-user-select: auto; }
+.film::selection { color: transparent; background: transparent; }
+/* 噪域接管后，被遮的字整个不绘制，半透明处也不会透出笔画 */
+.noisy .film { background: none; opacity: 0; }
+.film.off { background: none; opacity: 1; color: inherit; cursor: inherit; user-select: auto; -webkit-user-select: auto; }
+.noisy .film.off { transition: opacity .24s .14s; }
+.noise {
+  position: absolute; left: -12px; top: -12px; pointer-events: none;
+  image-rendering: crisp-edges; image-rendering: pixelated;
+}
 .unit.missed { text-decoration: underline 2px var(--film-text); text-underline-offset: .32em; }
 .unit.speaking { background: var(--rule); border-radius: 3px; }
-.unit.speaking .film:not(.off) { filter: brightness(.86); }
 .key { font-weight: inherit; color: var(--film-text); }
 .passage.diff { white-space: pre-wrap; }
 .diff .miss { background: var(--film-soft); color: var(--film-text); border-radius: 3px; }
@@ -211,7 +216,11 @@ textarea.input { min-height: 240px; resize: vertical; line-height: 1.8; }
 .hero-text p:last-child { color: var(--ink-2); max-width: 34em; }
 .hero-peek { min-width: 0; }
 .peek-title { font-weight: 600; margin-bottom: 4px; }
-.peek { max-height: calc(var(--lh) * 5); overflow: hidden; }
+.peek {
+  max-height: calc(var(--lh) * 5 + 16px); overflow: hidden;
+  /* 四周留出辉光的位置 */
+  margin: -8px -12px; padding: 8px 12px; background-origin: content-box; background-clip: content-box;
+}
 .peek .film { cursor: default; }
 .hero-acts { display: grid; gap: 8px; }
 .streak b { font-size: 1.25rem; }
@@ -463,4 +472,4 @@ body[data-route="study"] #toast { inset: calc(var(--safe-t) + 60px) 0 auto 0; }
   .grades .btn kbd { position: absolute; top: 6px; right: 6px; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
-@media (forced-colors: active) { .film:not(.off) { forced-color-adjust: none; } }
+@media (forced-colors: active) { .film { forced-color-adjust: none; } }

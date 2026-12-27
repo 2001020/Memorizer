@@ -2,6 +2,7 @@ import { dateOfDay, dayNumber } from '../fsrs.js';
 import { analyze, mask } from '../text.js';
 import { commit, deckList, estimateMinutes, itemsOf, makeDeck, makeItems, plan, state, streak } from '../store.js';
 import { SAMPLE_DECK, SAMPLE_ITEMS } from '../samples.js';
+import { noisy } from '../noise.js';
 import { h } from '../ui.js';
 import { forecast } from './progress.js';
 
@@ -22,7 +23,7 @@ function peek(item, covered) {
     (lines[u.line] ||= h('p')).append(
       ...parts[i].map((p) => (p.hidden ? h('span', { class: 'film' }, p.text) : p.text)));
   });
-  return h('div', { class: 'passage peek', 'aria-hidden': 'true' }, lines.filter(Boolean));
+  return noisy(h('div', { class: 'passage peek', 'aria-hidden': 'true' }, lines.filter(Boolean)));
 }
 
 function welcome(go) {
@@ -31,9 +32,9 @@ function welcome(go) {
       h('div', { class: 'hero-text' },
         h('h1', null, '把要背的贴进来'),
         h('p', null, '课文、单词、问答题都可以。默记会一步步遮住原文，陪你背熟，再按遗忘规律安排复习。')),
-      h('div', { class: 'passage peek', 'aria-hidden': 'true' },
+      noisy(h('div', { class: 'passage peek', 'aria-hidden': 'true' },
         h('p', null, '学而', h('span', { class: 'film' }, '时习之'), '，不亦', h('span', { class: 'film' }, '说乎'), '？'),
-        h('p', null, '有朋', h('span', { class: 'film' }, '自远方来'), '，不亦', h('span', { class: 'film' }, '乐乎'), '？')),
+        h('p', null, '有朋', h('span', { class: 'film' }, '自远方来'), '，不亦', h('span', { class: 'film' }, '乐乎'), '？'))),
       h('div', { class: 'hero-acts' },
         h('a', { class: 'btn film-btn big', href: '#/add' }, '添加内容'),
         h('button', { class: 'btn', type: 'button', onclick: () => addSamples(go) }, '先放几条示例试试'))));

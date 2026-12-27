@@ -1,5 +1,6 @@
 import { exportData, mergeBackup, readBackup, saveSettings, state } from '../store.js';
 import { choose, h, pickFile, readText, segments, toast } from '../ui.js';
+import { noisy } from '../noise.js';
 import { canSpeak } from '../speech.js';
 
 export function applyAppearance() {
@@ -85,7 +86,7 @@ export function settings({ refresh }) {
       row('正文字体', '', pick('正文字体', [['song', '宋体'], ['kai', '楷体'], ['hei', '黑体']], 'font')),
       row('正文大小', '', pick('正文大小', [[18, '小'], [20, '中'], [23, '大'], [27, '特大']], 'size')),
       canSpeak && row('朗读速度', '', slider('朗读速度', 'rate', 0.5, 1.6, 0.1, (v) => `${v.toFixed(1)} 倍`)),
-      h('div', { class: 'passage sample' }, h('p', null, '温故而知新，', h('span', { class: 'film' }, '可以为师矣'), '。'))),
+      noisy(h('div', { class: 'passage sample' }, h('p', null, '温故而知新，', h('span', { class: 'film' }, '可以为师矣'), '。')))),
     h('section', { class: 'block' }, h('h2', null, '本地数据'),
       h('p', { class: 'quiet' }, '内容和进度只存在这台设备的浏览器里，不会上传。换设备或清理浏览器前，请先导出备份。', usage),
       state.volatile && h('p', { class: 'warn' }, '浏览器禁止了本地存储，关掉页面后内容会丢失。请换用普通窗口打开。'),

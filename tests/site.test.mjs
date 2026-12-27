@@ -16,6 +16,7 @@ test('界面里没有间隔点，也没有长得像它的字符和写法', () =>
 test('离线缓存清单完整，版本号是最新的', () => {
   const listed = [...read('sw.js').matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
   for (const f of listed) assert.ok(existsSync(new URL(f, root)), `${f} 不存在`);
-  for (const f of files.filter((x) => x !== 'sw.js')) assert.ok(listed.includes(f), `${f} 没有列入 sw.js`);
+  const textures = readdirSync(new URL('textures/', root)).map((f) => `textures/${f}`);
+  for (const f of [...files.filter((x) => x !== 'sw.js'), ...textures]) assert.ok(listed.includes(f), `${f} 没有列入 sw.js`);
   assert.equal(stampedVersion(), versionOf(), '请先运行 npm run stamp');
 });

@@ -4,6 +4,7 @@ import { plan, state } from '../store.js';
 import {
   LADDER, current, endSession, ensureSession, finishCard, openCard, previewFor, saveStage, suggest, undo,
 } from '../session.js';
+import { noisy } from '../noise.js';
 import { canSpeak, speakLoop, stopSpeaking } from '../speech.js';
 import { fill, h, icon, segments, span, toast } from '../ui.js';
 
@@ -121,7 +122,7 @@ export function study({ query, go }) {
       }
       (lines[u.line] ||= h('p')).append(unit);
     });
-    return h('div', { class: 'passage', lang: 'zh-CN' }, lines);
+    return noisy(h('div', { class: 'passage', lang: 'zh-CN' }, lines));
   }
 
   function drawWriting() {
